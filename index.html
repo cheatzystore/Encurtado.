@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CheatsyStore</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Consolas, monospace;
+    background:#000;
+    color:#00ff88;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+header{
+    padding:20px;
+    font-size:30px;
+    font-weight:bold;
+    text-shadow:0 0 15px #00ff88;
+}
+
+.container{
+    max-width:750px;
+    margin:auto;
+    padding:20px;
+}
+
+.box, .unlock-screen{
+    background:rgba(0,0,0,0.85);
+    border:1px solid #00ff8844;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 0 30px #00ff8822;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:14px;
+    border:none;
+    border-radius:10px;
+    background:#001a10;
+    color:#00ff88;
+    font-weight:bold;
+    cursor:pointer;
+    border:1px solid #00ff8855;
+    transition:0.3s;
+}
+
+button:hover{
+    box-shadow:0 0 15px #00ff88;
+}
+
+.status{
+    margin-top:8px;
+    font-size:13px;
+}
+
+.loader{
+    width:24px;
+    height:24px;
+    border:3px solid #111;
+    border-top:3px solid #00ff88;
+    border-radius:50%;
+    margin:10px auto;
+    display:none;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{transform:rotate(360deg);}
+}
+
+.progress{
+    height:10px;
+    background:#111;
+    border-radius:20px;
+    overflow:hidden;
+    margin:20px 0;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+    background:#00ff88;
+    transition:0.4s;
+}
+
+#finalBtn{
+    display:none;
+}
+
+.unlock-screen{
+    display:none;
+    margin-top:20px;
+}
+
+.terminal{
+    text-align:left;
+    margin-top:20px;
+    padding:15px;
+    background:#050505;
+    border:1px solid #00ff8844;
+    border-radius:10px;
+    min-height:150px;
+    white-space:pre-line;
+}
+</style>
+</head>
+<body>
+
+<header>CheatsyStore</header>
+
+<div class="container">
+
+<div class="box" id="taskBox">
+    <h3>Faça o que se pede e volte para o site</h3>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <button onclick="startTask(1,'https://youtube.com/@cheatz-n4v?si=_OAr3utoI6j1wigm',8000)">SE INSCREVA-SE</button>
+    <div class="loader" id="loader1"></div>
+    <div class="status" id="status1"></div>
+
+    <button onclick="startTask(2,'https://www.tiktok.com/@leafar446?_r=1&_t=ZS-95NBJwTsEB6',8000)">SIGA ESSE PERFIL</button>
+    <div class="loader" id="loader2"></div>
+    <div class="status" id="status2"></div>
+
+    <button onclick="startTask(3,'https://vt.tiktok.com/ZSHm3L8yL/',15000)">Curta, comente: o melhor! Salve e copie</button>
+    <div class="loader" id="loader3"></div>
+    <div class="status" id="status3"></div>
+
+    <button onclick="startTask(4,'https://vt.tiktok.com/ZSHm3FKwF/',15000)">Curta, comente: top! Salve e copie</button>
+    <div class="loader" id="loader4"></div>
+    <div class="status" id="status4"></div>
+
+    <button id="finalBtn" onclick="showUnlock()">LIBERAR ACESSO</button>
+</div>
+
+<div class="unlock-screen" id="unlockScreen">
+    <h2>🔓 ACESSO AUTORIZADO</h2>
+    <div class="terminal" id="terminal"></div>
+    <button id="downloadBtn" style="display:none;" onclick="downloadAPK()">
+        ⬇ BAIXAR APK AGORA
+    </button>
+</div>
+
+</div>
+
+<script>
+let activeTask=null;
+let completed=[false,false,false,false];
+
+function startTask(id,link,time){
+    activeTask={id,time};
+    window.open(link,"_blank");
+    document.getElementById("status"+id).innerText="Aguardando retorno...";
+}
+
+window.addEventListener("focus",()=>{
+    if(activeTask){
+        verify(activeTask.id,activeTask.time);
+        activeTask=null;
+    }
+});
+
+function verify(id,time){
+    let loader=document.getElementById("loader"+id);
+    let status=document.getElementById("status"+id);
+
+    loader.style.display="block";
+    status.innerText="Verificando...";
+
+    setTimeout(()=>{
+        loader.style.display="none";
+        status.innerText="Verificado ✅";
+        completed[id-1]=true;
+        updateProgress();
+    },time);
+}
+
+function updateProgress(){
+    let total=completed.filter(v=>v).length;
+    let percent=(total/4)*100;
+    document.getElementById("progressBar").style.width=percent+"%";
+
+    if(total===4){
+        document.getElementById("finalBtn").style.display="block";
+    }
+}
+
+function showUnlock(){
+    document.getElementById("taskBox").style.display="none";
+    document.getElementById("unlockScreen").style.display="block";
+
+    let terminal=document.getElementById("terminal");
+    let lines=[
+        "[SYSTEM] Verificando acesso...",
+        "[OK] Tarefas concluídas",
+        "[OK] Usuário autenticado",
+        "[OK] Download autorizado",
+        "[SUCCESS] APK liberado"
+    ];
+
+    let i=0;
+    let interval=setInterval(()=>{
+        terminal.innerHTML += lines[i] + "\\n";
+        i++;
+
+        if(i>=lines.length){
+            clearInterval(interval);
+            document.getElementById("downloadBtn").style.display="block";
+        }
+    },1200);
+}
+
+function downloadAPK(){
+    window.location.href="https://www.mediafire.com/file/hchuc1oumpqkapd/YSMTEAM_FREE_FIRE_ADV.apk/file?dkey=8lcbggq80wo&r=758";
+}
+</script>
+
+</body>
+</html>
